@@ -110,4 +110,12 @@ class UsuariosSistemaModel extends BaseDbModel
         return new SQLConditions($where, $values);
     }
 
+    public function getByEmail(string $email): false|array
+    {
+        $sql = self::SELECT . self::FROM . " WHERE email = :email";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['email' => $email]);
+        return $stmt->fetch();
+    }
+
 }

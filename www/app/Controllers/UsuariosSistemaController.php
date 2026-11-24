@@ -43,9 +43,32 @@ class UsuariosSistemaController extends BaseController
         $this->view->showViews(array('templates/header.view.php', 'usuarios-sistema.view.php', 'templates/footer.view.php'), $data);
     }
 
-    public function login(): void
+    public function login(bool $error = false): void
     {
         $this->view->show('login.view.php');
+    }
+
+    public function doLogin(): void
+    {
+        $error = false;
+        if(!empty($_POST['email']) && !empty($_POST['password'])){
+            $email = $_POST['email'];
+            $password = $_POST['password'];
+            $usuario = (new UsuariosSistemaModel())->getByEmail($email);
+            if($usuario !== false && password_verify($password, $usuario['password'])) {
+                session_regenerate_id(true);
+                $_SESSION['usuario'] = $usuario;
+            } else {
+                $error = true;
+            }
+        } else {
+            $error = true;
+        }
+        if(!$error) {
+            header('Location: /');
+        } else {
+            $this->login(true);
+        }
     }
 
 }
