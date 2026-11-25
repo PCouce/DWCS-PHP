@@ -27,6 +27,14 @@ class FrontController
             'get'
         );
         Route::add(
+            '/login',
+            function () {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->doLogin();
+            },
+            'post'
+        );
+        Route::add(
             '/preferencias',
             function () {
                 $controlador = new \Com\Daw2\Controllers\PreferenciasController();

@@ -45,17 +45,17 @@ class UsuariosSistemaController extends BaseController
 
     public function login(bool $error = false): void
     {
-        $this->view->show('login.view.php');
+        $this->view->show('login.view.php', ['error' => $error]);
     }
 
     public function doLogin(): void
     {
         $error = false;
-        if(!empty($_POST['email']) && !empty($_POST['password'])){
+        if(!empty($_POST['email']) && !empty($_POST['pass'])){
             $email = $_POST['email'];
-            $password = $_POST['password'];
+            $password = $_POST['pass'];
             $usuario = (new UsuariosSistemaModel())->getByEmail($email);
-            if($usuario !== false && password_verify($password, $usuario['password'])) {
+            if($usuario !== false && password_verify($password, $usuario['pass'])) {
                 session_regenerate_id(true);
                 $_SESSION['usuario'] = $usuario;
             } else {
