@@ -294,6 +294,38 @@ class FrontController
             },
             'get'
         );
+        Route::add(
+            '/usuarios-sistema/new',
+            function () {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->new();
+            },
+            'get'
+        );
+        Route::add(
+            '/usuarios-sistema/new',
+            function () {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->doNew();
+            },
+            'post'
+        );
+        Route::add(
+            '/usuarios-sistema/edit/([0-9]+)',
+            function ($id) {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->edit((int)$id);
+            },
+            'get'
+        );
+        Route::add(
+            '/usuarios-sistema/edit/([0-9]+)',
+            function ($id) {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->doEdit((int)$id);
+            },
+            'post'
+        );
         Route::pathNotFound(
             function () {
                 $controller = new \Com\Daw2\Controllers\ErroresController();

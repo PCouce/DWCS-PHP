@@ -15,7 +15,7 @@ class UsuariosSistemaModel extends BaseDbModel
 
     private const array ORDER_BY = ['u.nombre', 'ar.rol', 'u.email', 'u.last_date', 'u.idioma'];
     private const int ORDER_DEFECTO = 1;
-    private const int PAGE_SIZE = 1;
+    private const int PAGE_SIZE = 25;
 
     public function getFilterBy(array $filtros): array
     {
@@ -116,6 +116,62 @@ class UsuariosSistemaModel extends BaseDbModel
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['email' => $email]);
         return $stmt->fetch();
+    }
+
+    public function find(int $id): array|false
+    {
+        $sql = self::SELECT . self::FROM . " WHERE id_usuario = :id_usuario";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id_usuario' => $id]);
+        return $stmt->fetch();
+    }
+
+    public function getByNombre(string $nombre): false|array
+    {
+        $sql = self::SELECT . self::FROM . " WHERE nombre = :nombre";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['nombre' => $nombre]);
+        return $stmt->fetch();
+    }
+
+    public function insert(array $data): bool
+    {
+        $sql = "INSERT INTO usuario_sistema(id_rol, email, pass, nombre, idioma, baja) VALUES(:id_rol, :email, :pass, :nombre, :idioma, :baja);";
+        $params = [
+            ':id_rol' => $data['id_rol'],
+            ':email' => $data['email'],
+            ':pass' => password_hash($data['password'], PASSWORD_DEFAULT),
+            ':nombre' => $data['nombre'],
+            ':idioma' => $data['idioma'],
+            ':baja' => (empty($data['baja'])) ? 0 : 1
+        ];
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute($params) && $stmt->rowCount() === 1;
+    }
+
+    public function edit(int $idUsuario, array $data): bool
+    {
+        $sql = "UPDATE usuario_sistema SET id_rol=:id_rol, email=:email, nombre=:nombre, idioma=:idioma, baja=:baja WHERE id_usuario=:id_usuario";
+        $params = [
+            ':id_rol' => $data['id_rol'],
+            ':email' => $data['email'],
+            ':nombre' => $data['nombre'],
+            ':idioma' => $data['idioma'],
+            ':baja' => (empty($data['baja'])) ? 0 : 1,
+            ':id_usuario' => $idUsuario
+        ];
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute($params);
+    }
+
+    public function changePass(int $idUsuario, string $pass): bool
+    {
+        $sql = "UPDATE usuario_sistema SET pass=:pass WHERE id_usuario=:id_usuario";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([
+            'pass' => password_hash($pass, PASSWORD_DEFAULT),
+            'id_usuario' => $idUsuario
+        ]);
     }
 
 }
