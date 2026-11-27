@@ -15,7 +15,7 @@ class UsuariosSistemaModel extends BaseDbModel
 
     private const array ORDER_BY = ['u.nombre', 'ar.rol', 'u.email', 'u.last_date', 'u.idioma'];
     private const int ORDER_DEFECTO = 1;
-    private const int PAGE_SIZE = 1;
+    private const int PAGE_SIZE = 25;
 
     public function getFilterBy(array $filtros): array
     {
@@ -118,31 +118,60 @@ class UsuariosSistemaModel extends BaseDbModel
         return $stmt->fetch();
     }
 
-    public function insert(array $datos): bool
+    public function find(int $id): array|false
     {
-
-        $sql = "insert into trabajadores (username, salarioBruto, retencionIRPF, activo, id_rol, id_country)
-                values (:username, :salarioBruto, :retencionIRPF, :activo, :id_rol, :id_country)";
-        $insertData = array_filter($datos, fn($key) => in_array($key, $this->allowedFields), ARRAY_FILTER_USE_KEY);
-        $insertData['activo'] = !empty($datos['activo']) ? 1 : 0;
+        $sql = self::SELECT . self::FROM . " WHERE id_usuario = :id_usuario";
         $stmt = $this->pdo->prepare($sql);
-        return ($stmt->execute($insertData) && $stmt->rowCount() === 1);
+        $stmt->execute(['id_usuario' => $id]);
+        return $stmt->fetch();
     }
 
-    public function edit(string $username, array $datos): bool
+    public function getByNombre(string $nombre): false|array
     {
-        $sql = "UPDATE trabajadores SET salarioBruto=:salarioBruto, retencionIRPF=:retencionIRPF, activo=:activo, id_rol=:id_rol, id_country=:id_country WHERE username=:username";
-        $updateData = array_filter($datos, fn($key) => in_array($key, $this->allowedFields), ARRAY_FILTER_USE_KEY);
-        $updateData['activo'] = !empty($datos['activo']) ? 1 : 0;
-        $updateData['username'] = $username;
+        $sql = self::SELECT . self::FROM . " WHERE nombre = :nombre";
         $stmt = $this->pdo->prepare($sql);
-        return ($stmt->execute($updateData));
+        $stmt->execute(['nombre' => $nombre]);
+        return $stmt->fetch();
     }
 
-    public function delete(string $username): bool
+    public function insert(array $data): bool
     {
-        $sql = "DELETE FROM trabajadores WHERE username = :username";
+        $sql = "INSERT INTO usuario_sistema(id_rol, email, pass, nombre, idioma, baja) VALUES(:id_rol, :email, :pass, :nombre, :idioma, :baja);";
+        $params = [
+            ':id_rol' => $data['id_rol'],
+            ':email' => $data['email'],
+            ':pass' => password_hash($data['password'], PASSWORD_DEFAULT),
+            ':nombre' => $data['nombre'],
+            ':idioma' => $data['idioma'],
+            ':baja' => (empty($data['baja'])) ? 0 : 1
+        ];
         $stmt = $this->pdo->prepare($sql);
-        return ($stmt->execute(['username' => $username]) && $stmt->rowCount() === 1);
+        return $stmt->execute($params) && $stmt->rowCount() === 1;
     }
+
+    public function edit(int $idUsuario, array $data): bool
+    {
+        $sql = "UPDATE usuario_sistema SET id_rol=:id_rol, email=:email, nombre=:nombre, idioma=:idioma, baja=:baja WHERE id_usuario=:id_usuario";
+        $params = [
+            ':id_rol' => $data['id_rol'],
+            ':email' => $data['email'],
+            ':nombre' => $data['nombre'],
+            ':idioma' => $data['idioma'],
+            ':baja' => (empty($data['baja'])) ? 0 : 1,
+            ':id_usuario' => $idUsuario
+        ];
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute($params);
+    }
+
+    public function changePass(int $idUsuario, string $pass): bool
+    {
+        $sql = "UPDATE usuario_sistema SET pass=:pass WHERE id_usuario=:id_usuario";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([
+            'pass' => password_hash($pass, PASSWORD_DEFAULT),
+            'id_usuario' => $idUsuario
+        ]);
+    }
+
 }

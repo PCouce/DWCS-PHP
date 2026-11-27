@@ -285,6 +285,7 @@ class FrontController
             },
             'get'
         );
+
         Route::add(
             '/usuarios-sistema',
             function () {
@@ -310,28 +311,20 @@ class FrontController
             'post'
         );
         Route::add(
-            '/usuarios-sistema/edit/([\p{L}0-9_]{4,50})',
-            function (string $id) {
+            '/usuarios-sistema/edit/([0-9]+)',
+            function ($id) {
                 $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
-                $controlador->edit($id);
+                $controlador->edit((int)$id);
             },
             'get'
         );
         Route::add(
-            '/usuarios-sistema/edit/([\p{L}0-9_]{4,50})',
-            function (string $id) {
+            '/usuarios-sistema/edit/([0-9]+)',
+            function ($id) {
                 $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
-                $controlador->doEdit($id);
+                $controlador->doEdit((int)$id);
             },
             'post'
-        );
-        Route::add(
-            '/usuarios-sistema/delete/([\p{L}0-9_]{4,50})',
-            function (string $username) {
-                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
-                $controlador->delete($id);
-            },
-            'get'
         );
         Route::pathNotFound(
             function () {

@@ -14,4 +14,12 @@ class AuxRolModel extends BaseDbModel
         return $stmt->fetchAll();
     }
 
+    public function find(int $idRol): array|false
+    {
+        $sql = 'SELECT * FROM `aux_rol` WHERE id_rol = :id_rol';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id_rol' => $idRol]);
+        return $stmt->fetch();
+    }
+
 }
