@@ -142,6 +142,16 @@ class UsuariosSistemaController extends BaseController
         }
     }
 
+    public function baja(int $idUsuario): void
+    {
+        $model = new UsuariosSistemaModel();
+        if ($model->baja($idUsuario)) {
+            header('Location: /usuarios-sistema');
+        } else {
+            //TODO mostrar error
+        }
+    }
+
     public function checkUsuarioForm(array $data, int $idUsuario = -1): array
     {
         $errors = [];

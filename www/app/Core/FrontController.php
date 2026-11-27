@@ -326,6 +326,15 @@ class FrontController
             },
             'post'
         );
+
+        Route::add(
+            '/usuarios-sistema/baja/([0-9]+)',
+            function ($id) {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->baja((int)$id);
+            },
+            'get'
+        );
         Route::pathNotFound(
             function () {
                 $controller = new \Com\Daw2\Controllers\ErroresController();
