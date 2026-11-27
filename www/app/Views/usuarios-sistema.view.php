@@ -151,7 +151,7 @@ declare(strict_types=1);
                                 <a href="usuarios-sistema/edit/<?php echo $usuario['id_usuario'] ?>"
                                    class="btn btn-success ml-2"><i class="fas fa-edit"></i></a>
                                 <a href="usuarios-sistema/baja/<?php echo $usuario['id_usuario'] ?>"
-                                   class="btn btn-danger"><i class="fas fa-toggle-<?php echo $usuario['baja'] ? 'off' : 'on'; ?>"></i></a>
+                                   class="btn btn-warning"><i class="fas fa-toggle-<?php echo $usuario['baja'] ? 'off' : 'on'; ?>"></i></a>
                             </td>
                         </tr>
                         <?php
