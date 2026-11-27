@@ -118,4 +118,31 @@ class UsuariosSistemaModel extends BaseDbModel
         return $stmt->fetch();
     }
 
+    public function insert(array $datos): bool
+    {
+
+        $sql = "insert into trabajadores (username, salarioBruto, retencionIRPF, activo, id_rol, id_country)
+                values (:username, :salarioBruto, :retencionIRPF, :activo, :id_rol, :id_country)";
+        $insertData = array_filter($datos, fn($key) => in_array($key, $this->allowedFields), ARRAY_FILTER_USE_KEY);
+        $insertData['activo'] = !empty($datos['activo']) ? 1 : 0;
+        $stmt = $this->pdo->prepare($sql);
+        return ($stmt->execute($insertData) && $stmt->rowCount() === 1);
+    }
+
+    public function edit(string $username, array $datos): bool
+    {
+        $sql = "UPDATE trabajadores SET salarioBruto=:salarioBruto, retencionIRPF=:retencionIRPF, activo=:activo, id_rol=:id_rol, id_country=:id_country WHERE username=:username";
+        $updateData = array_filter($datos, fn($key) => in_array($key, $this->allowedFields), ARRAY_FILTER_USE_KEY);
+        $updateData['activo'] = !empty($datos['activo']) ? 1 : 0;
+        $updateData['username'] = $username;
+        $stmt = $this->pdo->prepare($sql);
+        return ($stmt->execute($updateData));
+    }
+
+    public function delete(string $username): bool
+    {
+        $sql = "DELETE FROM trabajadores WHERE username = :username";
+        $stmt = $this->pdo->prepare($sql);
+        return ($stmt->execute(['username' => $username]) && $stmt->rowCount() === 1);
+    }
 }

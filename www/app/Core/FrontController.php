@@ -285,12 +285,51 @@ class FrontController
             },
             'get'
         );
-
         Route::add(
             '/usuarios-sistema',
             function () {
                 $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
                 $controlador->index();
+            },
+            'get'
+        );
+        Route::add(
+            '/usuarios-sistema/new',
+            function () {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->new();
+            },
+            'get'
+        );
+        Route::add(
+            '/usuarios-sistema/new',
+            function () {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->doNew();
+            },
+            'post'
+        );
+        Route::add(
+            '/usuarios-sistema/edit/([\p{L}0-9_]{4,50})',
+            function (string $id) {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->edit($id);
+            },
+            'get'
+        );
+        Route::add(
+            '/usuarios-sistema/edit/([\p{L}0-9_]{4,50})',
+            function (string $id) {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->doEdit($id);
+            },
+            'post'
+        );
+        Route::add(
+            '/usuarios-sistema/delete/([\p{L}0-9_]{4,50})',
+            function (string $username) {
+                $controlador = new \Com\Daw2\Controllers\UsuariosSistemaController();
+                $controlador->delete($id);
             },
             'get'
         );
