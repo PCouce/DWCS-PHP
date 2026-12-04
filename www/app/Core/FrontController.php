@@ -10,6 +10,20 @@ class FrontController
     {
         session_start();
         //$_SESSION['usuario'] = 'Alba';
+
+        $ruta = strtok($_SERVER['REQUEST_URI'] ??'/', '?');
+        $logeado = isset($_SESSION['usuario']);
+
+        if (!$logeado && $ruta !== '/login')
+        {
+            header('Location: /login');
+        }
+
+        if ($logeado && $ruta === '/login')
+        {
+            header('Location: /');
+        }
+
         Route::add(
             '/',
             function () {
