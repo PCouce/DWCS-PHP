@@ -164,6 +164,13 @@ class UsuariosSistemaModel extends BaseDbModel
         return $stmt->execute($params);
     }
 
+    public function baja(int $idUsuario): bool
+    {
+        $sql = "UPDATE usuario_sistema SET baja = !baja WHERE id_usuario = :id_usuario";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute(['id_usuario' => $idUsuario]);
+    }
+
     public function changePass(int $idUsuario, string $pass): bool
     {
         $sql = "UPDATE usuario_sistema SET pass=:pass WHERE id_usuario=:id_usuario";
@@ -172,6 +179,13 @@ class UsuariosSistemaModel extends BaseDbModel
             'pass' => password_hash($pass, PASSWORD_DEFAULT),
             'id_usuario' => $idUsuario
         ]);
+    }
+
+    public function refreshLastDate(int $idUsuario): bool
+    {
+        $sql = "UPDATE usuario_sistema SET last_date=NOW() WHERE id_usuario=:id_usuario";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute(['id_usuario' => $idUsuario]);
     }
 
 }

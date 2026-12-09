@@ -138,7 +138,7 @@ declare(strict_types=1);
                     ?>
                     <tbody>
                     <?php foreach ($usuarios as $usuario) : ?>
-                        <tr clas="<?php echo !$usuario['baja'] ? 'bg-danger' : '' ?>">
+                        <tr class="<?php echo $usuario['baja'] ? 'bg-danger' : '' ?>">
                             <td><?php echo $usuario['nombre'] ?></td>
                             <td><?php echo $usuario['rol'] ?></td>
                             <td><?php echo $usuario['email'] ?></td>
@@ -150,8 +150,8 @@ declare(strict_types=1);
                                             class="fas fa-envelope"></i></a>
                                 <a href="usuarios-sistema/edit/<?php echo $usuario['id_usuario'] ?>"
                                    class="btn btn-success ml-2"><i class="fas fa-edit"></i></a>
-                                <a href="usuarios-sistema/delete/<?php echo $usuario['id_usuario'] ?>"
-                                   class="btn btn-danger"><i class="fas fa-trash"></i></a>
+                                <a href="usuarios-sistema/baja/<?php echo $usuario['id_usuario'] ?>"
+                                   class="btn btn-warning"><i class="fas fa-toggle-<?php echo $usuario['baja'] ? 'off' : 'on'; ?>"></i></a>
                             </td>
                         </tr>
                         <?php
