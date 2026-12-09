@@ -10,6 +10,9 @@ use Com\Daw2\Models\UsuariosSistemaModel;
 class UsuariosSistemaController extends BaseController
 {
     private const array IDIOMAS = ['en', 'es', 'gl'];
+    private const int ROL_ADMIN = 1;
+    private const int ROL_ENCARGADO = 2;
+    private const int ROL_STAFF = 3;
     public function index(): void
     {
         $data =
@@ -54,9 +57,12 @@ class UsuariosSistemaController extends BaseController
         if(!empty($_POST['email']) && !empty($_POST['pass'])){
             $email = $_POST['email'];
             $password = $_POST['pass'];
-            $usuario = (new UsuariosSistemaModel())->getByEmail($email);
+            $model = new UsuariosSistemaModel();
+            $usuario = $model->getByEmail($email);
             if($usuario !== false && password_verify($password, $usuario['pass'])) {
                 session_regenerate_id(true);
+                $model->refreshLastDate((int)$usuario['id_usuario']);
+                $_SESSION['permisos'] = $this->getPermisos((int)$usuario['id_rol']);
                 $_SESSION['usuario'] = $usuario;
             } else {
                 $error = true;
@@ -69,6 +75,33 @@ class UsuariosSistemaController extends BaseController
         } else {
             $this->login(true);
         }
+    }
+
+    private function getPermisos(int $idRol): array {
+        $permisos = [
+            'trabajadores' => '',
+            'usuarios-sistema' => '',
+            'operadores' => '',
+            'iterativas' => ''
+        ];
+        return match ($idRol) {
+            self::ROL_ADMIN => array_merge($permisos, [
+                'trabajadores' => 'rwd',
+                'usuarios-sistema' => 'rwd',
+                'operadores' => 'r',
+                'iterativas' => 'r'
+            ]),
+            self::ROL_ENCARGADO => array_merge($permisos, [
+                'trabajadores' => 'r',
+                'operadores' => 'r',
+                'iterativas' => 'r'
+            ]),
+            self::ROL_STAFF => array_merge($permisos, [
+                'operadores' => 'r',
+                'iterativas' => 'r'
+            ]),
+            default => $permisos
+        };
     }
 
 

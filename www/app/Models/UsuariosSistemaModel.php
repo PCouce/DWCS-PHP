@@ -181,4 +181,11 @@ class UsuariosSistemaModel extends BaseDbModel
         ]);
     }
 
+    public function refreshLastDate(int $idUsuario): bool
+    {
+        $sql = "UPDATE usuario_sistema SET last_date=NOW() WHERE id_usuario=:id_usuario";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute(['id_usuario' => $idUsuario]);
+    }
+
 }
