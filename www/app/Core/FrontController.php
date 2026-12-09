@@ -36,6 +36,14 @@ class FrontController
                 'post'
             );
             Route::add(
+                '/logout',
+                function () {
+                    session_destroy();
+                    header('Location: /login');
+                },
+                'get'
+            );
+            Route::add(
                 '/ejercicio1-strings',
                 function () {
                     $controlador = new \Com\Daw2\Controllers\EjerciciosController();
