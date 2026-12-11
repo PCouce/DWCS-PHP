@@ -342,6 +342,16 @@ class FrontController
                     'get'
                 );
             }
+            if (str_contains($_SESSION['permisos']['proveedores'], 'r')) {
+                Route::add(
+                    '/proveedores',
+                    function () {
+                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
+                        $controlador->index();
+                    },
+                    'get'
+                );
+            }
             Route::pathNotFound(
                 function () {
                     $controller = new \Com\Daw2\Controllers\ErroresController();

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Com\Daw2\Controllers;
 
 use Com\Daw2\Core\BaseController;
+use Com\Daw2\Libraries\Mensaje;
 use Com\Daw2\Models\AuxRolModel;
 use Com\Daw2\Models\UsuariosSistemaModel;
 
@@ -81,6 +82,7 @@ class UsuariosSistemaController extends BaseController
         $permisos = [
             'trabajadores' => '',
             'usuarios-sistema' => '',
+            'proveedores' => '',
             'operadores' => '',
             'iterativas' => ''
         ];
@@ -88,11 +90,13 @@ class UsuariosSistemaController extends BaseController
             self::ROL_ADMIN => array_merge($permisos, [
                 'trabajadores' => 'rwd',
                 'usuarios-sistema' => 'rwd',
+                'proveedores' => 'rwd',
                 'operadores' => 'r',
                 'iterativas' => 'r'
             ]),
             self::ROL_ENCARGADO => array_merge($permisos, [
                 'trabajadores' => 'r',
+                'proveedores' => 'r',
                 'operadores' => 'r',
                 'iterativas' => 'r',
             ]),
@@ -127,13 +131,16 @@ class UsuariosSistemaController extends BaseController
             $model = new UsuariosSistemaModel();
             if ($model->insert($_POST)) {
                 header('Location: /usuarios-sistema');
+                $mensaje = new Mensaje('Usuario guardado correctamente', Mensaje::SUCCESS, 'Completado');
+                $this->addFlashMessage($mensaje);
             } else {
+                $mensaje = new Mensaje('Error indeterminado al guardar', Mensaje::ERROR, 'No se pudo guardar');
+                $this->addFlashMessage($mensaje);
                 echo 'error';
             }
         } else {
             $this->new(filter_var_array($_POST, FILTER_SANITIZE_FULL_SPECIAL_CHARS), $errors);
         }
-
     }
 
     public function edit(int $idUsuario, array $input = [], array $errors = []): void
@@ -166,8 +173,12 @@ class UsuariosSistemaController extends BaseController
             $model = new UsuariosSistemaModel();
             $ok = (empty($POST['password'])) ? $model->edit($idUsuario, $_POST) : $model->edit($idUsuario, $_POST) && $model->changePass($idUsuario, $_POST['password']);
             if ($ok) {
+                $mensaje = new Mensaje('Usuario editado correctamente', Mensaje::SUCCESS, 'Completado');
+                $this->addFlashMessage($mensaje);
                 header('Location: /usuarios-sistema');
             } else {
+                $mensaje = new Mensaje("El usuario $idUsuario no ha podido ser modificado", Mensaje::ERROR, 'No modificado');
+                $this->addFlashMessage($mensaje);
                 echo 'error';
             }
         } else {

@@ -52,6 +52,15 @@
                 <?php
                 endif;
                 ?>
+                <?php if (str_contains($_SESSION['permisos']['proveedores'], 'r')): ?>
+                <li class="nav-item">
+                    <a href="<?php echo $_ENV['host.folder'] ?>proveedores"
+                       class="nav-link <?php echo strtok($_SERVER['REQUEST_URI'] ?? '/', '?') === $_ENV['host.folder'] . 'proveedores' ? 'active' : ''; ?>">
+                        <i class="fas fa-briefcase nav-icon"></i>
+                        <p>Proveedores</p>
+                    </a>
+                </li>
+                <?php endif;?>
                 <li class="nav-item">
                     <a href="<?php echo $_ENV['host.folder'] ?>demo-proveedores"
                        class="nav-link <?php echo strtok($_SERVER['REQUEST_URI'] ?? '/', '?') === $_ENV['host.folder'] . 'demo-proveedores' ? 'active' : ''; ?>">
