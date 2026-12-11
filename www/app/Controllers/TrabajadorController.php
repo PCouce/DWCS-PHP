@@ -89,7 +89,11 @@ class TrabajadorController extends BaseController
             if ($res !== true) {
                 $mensaje = new Mensaje('Error indeterminado al guardar', Mensaje::ERROR, 'No se pudo guardar');
                 $this->addFlashMessage($mensaje);
-                echo 'Error';
+                $this->renderForm(
+                    filter_var_array($_POST, FILTER_SANITIZE_FULL_SPECIAL_CHARS),
+                    $errores,
+                    'Editar trabajador'
+                );
             } else {
                 $mensaje = new Mensaje('Trabajador guardado correctamente', Mensaje::SUCCESS, 'Completado');
                 $this->addFlashMessage($mensaje);
@@ -126,8 +130,16 @@ class TrabajadorController extends BaseController
             $trabajadoresModel = new TrabajadorModel();
             $res = $trabajadoresModel->edit($username, $_POST);
             if ($res !== true) {
-                echo 'Error';
+                $mensaje = new Mensaje('Error indeterminado al guardar', Mensaje::ERROR, 'No se pudo guardar');
+                $this->addFlashMessage($mensaje);
+                $this->renderForm(
+                    filter_var_array($_POST, FILTER_SANITIZE_FULL_SPECIAL_CHARS),
+                    $errores,
+                    'Editar trabajador'
+                );
             } else {
+                $mensaje = new Mensaje('Trabajador actualizado correctamente', Mensaje::SUCCESS, 'Completado');
+                $this->addFlashMessage($mensaje);
                 if (!isset($_POST['insertar_otro'])) {
                     header('Location: /trabajadores');
                 } else {

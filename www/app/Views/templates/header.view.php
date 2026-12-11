@@ -91,7 +91,16 @@
             <!-- Sidebar user panel (optional) -->
             <div class="user-panel mt-3 pb-3 mb-3 d-flex">
                 <div class="image">
-                    <img src="<?php echo $_SESSION['usuario']['image'] ?? 'assets/img/user2-160x160.jpg'; ?>" class="img-circle elevation-2" alt="User Image">
+                    <?php
+                    if (is_file($_SERVER['DOCUMENT_ROOT'] . '/assets/img/profile/' . $_SESSION['usuario']['id_usuario'] . '.png')) {
+                        $img = '/assets/img/profile/' . $_SESSION['usuario']['id_usuario'] . '.png';
+                    } else if (is_file($_SERVER['DOCUMENT_ROOT'] . '/assets/img/profile/' . $_SESSION['usuario']['id_usuario'] . '.jpg')) {
+                        $img = '/assets/img/profile/' . $_SESSION['usuario']['id_usuario'] . '.jpg';
+                    } else {
+                        $img = 'assets/img/user2-160x160.jpg';
+                    }
+                    ?>
+                    <img src="<?php echo $img; ?>" class="img-circle elevation-2" alt="User Image">
                 </div>
                 <div class="info">
                     <a href="#"

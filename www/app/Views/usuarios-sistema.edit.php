@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 ?>
 <div class="card shadow mb-4">
-    <form method="post" action="">
+    <form method="post" action="" enctype="multipart/form-data">
         <div
             class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
             <h6 class="m-0 font-weight-bold text-primary"><?php echo $titulo; ?></h6>
@@ -108,6 +108,12 @@ declare(strict_types=1);
                             echo $errors['password2'] ?? '';
                             ?>
                         </p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <div class="form-group">
+                        <label for="imagen">Foto de perfil:</label>
+                        <input type="file" name="imagen" id="imagen" accept="image/jpeg,image/png" />
                     </div>
                 </div>
                 <div class="col-12 col-lg-6">
