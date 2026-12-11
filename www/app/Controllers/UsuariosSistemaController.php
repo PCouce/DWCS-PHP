@@ -94,7 +94,7 @@ class UsuariosSistemaController extends BaseController
             self::ROL_ENCARGADO => array_merge($permisos, [
                 'trabajadores' => 'r',
                 'operadores' => 'r',
-                'iterativas' => 'r'
+                'iterativas' => 'r',
             ]),
             self::ROL_STAFF => array_merge($permisos, [
                 'operadores' => 'r',

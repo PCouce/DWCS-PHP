@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Com\Daw2\Controllers;
 
 use Com\Daw2\Core\BaseController;
+use Com\Daw2\Libraries\Mensaje;
 use Com\Daw2\Models\AuxCountriesModel;
 use Com\Daw2\Models\AuxRolModel;
 use Com\Daw2\Models\AuxRolTrabajadorModel;
@@ -86,8 +87,12 @@ class TrabajadorController extends BaseController
             $trabajadoresModel = new TrabajadorModel();
             $res = $trabajadoresModel->insert($_POST);
             if ($res !== true) {
+                $mensaje = new Mensaje('Error indeterminado al guardar', Mensaje::ERROR, 'No se pudo guardar');
+                $this->addFlashMessage($mensaje);
                 echo 'Error';
             } else {
+                $mensaje = new Mensaje('Trabajador guardado correctamente', Mensaje::SUCCESS, 'Completado');
+                $this->addFlashMessage($mensaje);
                 if (!isset($_POST['insertar_otro'])) {
                     header('Location: /trabajadores');
                 } else {
@@ -211,10 +216,12 @@ class TrabajadorController extends BaseController
         $model = new TrabajadorModel();
 
         if ($model->delete($username)) {
-            header('location: /trabajadores');
+            $mensaje = new Mensaje('Trabajador eliminado correctamente', Mensaje::SUCCESS, 'Completado');
         } else {
-            echo 'Trabajador no eliminado';
+            $mensaje = new Mensaje("El trabajador $username no ha sido eliminado", Mensaje::ERROR, 'No eliminado');
         }
+        $this->addFlashMessage($mensaje);
+        header('location: /trabajadores');
     }
 
 }

@@ -104,13 +104,13 @@
                 <div class="col-6">
                     <h6 class="m-0 font-weight-bold text-primary">Trabajadores</h6>
                 </div>
-                <?php if (str_contains($_SESSION['permisos']['trabajadores'], 'w')) { ?>
                 <div class="col-6">
                     <div class="m-0 font-weight-bold justify-content-end">
+                        <?php if (str_contains($_SESSION['permisos']['trabajadores'], 'w')): ?>
                         <a href="/trabajadores/new" class="btn btn-primary ml-1 float-right"><i class="fas fa-plus-circle"></i> Nuevo Trabajador</a>
+                        <?php endif; ?>
                     </div>
                 </div>
-                <?php } ?>
             </div>
             <!-- Card Body -->
             <div class="card-body" id="card_table">
@@ -137,16 +137,20 @@
                         <td><?php echo $trabajador['retencionIRPF'] ?>%</td>
                         <td><?php echo mb_convert_case($trabajador['nombre_rol'], MB_CASE_TITLE_SIMPLE, "UTF-8"); ?></td>
                         <td><?php echo $trabajador['country_name'] ?></td>
-                        <?php if (str_contains($_SESSION['permisos']['trabajadores'], 'w')) { ?>
                         <td>
+                            <?php
+                            if (str_contains($_SESSION['permisos']['trabajadores'], 'w')):
+                            ?>
                             <a href="trabajadores/edit/<?php echo $trabajador['username'] ?>"
                                class="btn btn-success ml-2"><i class="fas fa-edit"></i></a>
-                            <?php if (str_contains($_SESSION['permisos']['trabajadores'], 'd')) { ?>
+                            <?php
+                            endif;
+                            if (str_contains($_SESSION['permisos']['trabajadores'], 'd')):
+                            ?>
                             <a href="trabajadores/delete/<?php echo $trabajador['username'] ?>"
                                class="btn btn-danger"><i class="fas fa-trash"></i></a>
-                            <?php } ?>
+                            <?php endif; ?>
                         </td>
-                        <?php } ?>
                     </tr>
                     <?php
                     endforeach;

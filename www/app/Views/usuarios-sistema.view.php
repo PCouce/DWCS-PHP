@@ -118,13 +118,17 @@ declare(strict_types=1);
             <div class="col-6">
                 <h6 class="m-0 font-weight-bold text-primary">Usuarios sistema</h6>
             </div>
-            <?php if (str_contains($_SESSION['permisos']['usuarios-sistema'], 'w')) { ?>
             <div class="col-6">
                 <div class="m-0 font-weight-bold justify-content-end">
+                    <?php
+                    if (str_contains($_SESSION['permisos']['usuarios-sistema'], 'w')):
+                    ?>
                     <a href="/usuarios-sistema/new" class="btn btn-primary ml-1 float-right"><i class="fas fa-plus-circle"></i> Nuevo Usuario</a>
+                    <?php
+                    endif;
+                    ?>
                 </div>
             </div>
-            <?php } ?>
         </div>
         <?php
         if ($usuarios !== []) :
@@ -150,12 +154,20 @@ declare(strict_types=1);
                                 <a href="mailto: <?php echo $usuario['email'] ?>" target="_blank" class="btn btn-info"
                                    data-toggle="tooltip" data-placement="top" title="<?php echo $usuario['email'] ?>"><i
                                             class="fas fa-envelope"></i></a>
-                                <?php if (str_contains($_SESSION['permisos']['usuarios-sistema'], 'w')) { ?>
+                                <?php
+                                if (str_contains($_SESSION['permisos']['usuarios-sistema'], 'w')):
+                                ?>
                                 <a href="usuarios-sistema/edit/<?php echo $usuario['id_usuario'] ?>"
                                    class="btn btn-success ml-2"><i class="fas fa-edit"></i></a>
+                                <?php
+                                endif;
+                                if (str_contains($_SESSION['permisos']['usuarios-sistema'], 'd')):
+                                ?>
                                 <a href="usuarios-sistema/baja/<?php echo $usuario['id_usuario'] ?>"
                                    class="btn btn-warning"><i class="fas fa-toggle-<?php echo $usuario['baja'] ? 'off' : 'on'; ?>"></i></a>
-                                <?php } ?>
+                                <?php
+                                endif;
+                                ?>
                             </td>
                         </tr>
                         <?php
