@@ -108,7 +108,6 @@ class UsuariosSistemaController extends BaseController
         };
     }
 
-
     public function new(array $input = [], array $errors = []): void
     {
         $data =

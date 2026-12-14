@@ -8,7 +8,7 @@ class ProveedorModel extends BaseDbModel
 {
     public function getAllProveedores() : array
     {
-        $proveedores = $this->pdo->query('SELECT * FROM proveedor')->fetchAll();
+        $proveedores = $this->pdo->query('SELECT * FROM proveedor p JOIN aux_countries ac ON p.id_country = ac.id')->fetchAll();
         return $proveedores;
     }
 }

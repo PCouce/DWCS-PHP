@@ -77,23 +77,51 @@
                 <table id="tabladatos" class="table table-striped">                    
                     <thead>
                         <tr>
-                            <th><a href="/proveedores?order=1">Alias</a> <i class="fas fa-sort-amount-down-alt"></i></th>
-                            <th><a href="/proveedores?order=2">Nombre Completo</a> </th>
-                            <th><a href="/proveedores?order=3">Tipo</a> </th>
-                            <th><a href="/proveedores?order=4">Continente</a> </th>
-                            <th><a href="/proveedores?order=5">Año fundación</a> </th>
-                            <th></th>
+                            <th><a href="/proveedores?order=1">CIF</a> <i class="fas fa-sort-amount-down-alt"></i></th>
+                            <th><a href="/proveedores?order=2">Código</a> </th>
+                            <th><a href="/proveedores?order=3">Nombre</a> </th>
+                            <th><a href="/proveedores?order=4">Teléfono</a> </th>
+                            <th><a href="/proveedores?order=5">País</a> </th>
+                            <th><a href="/proveedores?order=6">Nº Productos</a> </th>
                         </tr>
                     </thead>
                     <tbody>
                     <?php foreach ($proveedores as $proveedore):?>
                         <tr>
-                            <th><?php echo $proveedore['cif']?></th>
-                            <th></th>
-                            <th></th>
-                            <th></th>
-                            <th></th>
-                            <th></th>
+                            <td><?php echo $proveedore['cif']?></td>
+                            <td><?php echo $proveedore['codigo'] ?? "-"?></td>
+                            <td><?php echo $proveedore['nombre'] ?? "-"?></td>
+                            <td><?php echo $proveedore['telefono'] ?? "-"?></td>
+                            <td><?php echo $proveedore['country_name'] ?? "-"?></td>
+                            <td><?php echo $proveedore['country_name'] ?? "-"?></td>
+                            <td>
+                                <?php
+                                if (str_contains($_SESSION['permisos']['proveedores'], 'r')):
+                                    ?>
+                                    <?php if(isset($proveedore['email'])):?>
+                                        <a href="<?php echo $proveedore['website'] ?>"
+                                           class="btn btn-primary ml-2"><i class="fas fa-globe"></i></a>
+                                    <?php
+                                    endif;
+                                    if(isset($proveedore['email'])):
+                                        ?>
+                                        <a href="mailto:<?php echo $proveedore['email'] ?>"
+                                           class="btn btn-secondary"><i class="fas fa-envelope"></i></a>
+                                <?php
+                                    endif;
+                                    endif;
+                                    if (str_contains($_SESSION['permisos']['proveedores'], 'w')):
+                                    ?>
+                                    <a href="/proveedores/edit/<?php echo $proveedore['cif']?>"
+                                       class="btn btn-success"><i class="fas fa-edit"></i></a>
+                                <?php
+                                endif;
+                                if (str_contains($_SESSION['permisos']['proveedores'], 'd')):
+                                    ?>
+                                    <a href="/proveedores/delete/<?php echo $proveedore['cif']?>"
+                                       class="btn btn-danger"><i class="fas fa-trash"></i></a>
+                                <?php endif; ?>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>                    

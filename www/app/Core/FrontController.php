@@ -352,6 +352,40 @@ class FrontController
                     'get'
                 );
             }
+            if (str_contains($_SESSION['permisos']['proveedores'], 'w')) {
+                Route::add(
+                    '/proveedores/new',
+                    function () {
+                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
+                        $controlador->new();
+                    },
+                    'get'
+                );
+                Route::add(
+                    '/proveedores/new',
+                    function () {
+                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
+                        $controlador->doNew();
+                    },
+                    'post'
+                );
+                Route::add(
+                    '/proveedores/edit/(^[A-Z][0-9]{7}[A-Z]$)',
+                    function ($id) {
+                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
+                        $controlador->edit((int)$id);
+                    },
+                    'get'
+                );
+                Route::add(
+                    '/proveedores/edit/(^[A-Z][0-9]{7}[A-Z]$)',
+                    function ($id) {
+                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
+                        $controlador->doEdit((int)$id);
+                    },
+                    'post'
+                );
+            }
             Route::pathNotFound(
                 function () {
                     $controller = new \Com\Daw2\Controllers\ErroresController();

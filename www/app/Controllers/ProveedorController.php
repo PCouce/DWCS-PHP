@@ -17,4 +17,17 @@ class ProveedorController extends BaseController
         $data['proveedores'] = $model->getAllProveedores();
         $this->view->showViews(array('templates/header.view.php', 'proveedores.view.php', 'templates/footer.view.php'), $data);
     }
+
+    public function new(): void{}
+    public function doNew(): void{}
+    public function edit(): void{
+        $data = array(
+            'titulo' => 'Todos los proveedores',
+            'breadcrumb' => ['Inicio', 'Consultas simples'],
+        );
+        $model = new ProveedorModel();
+        $data['proveedores'] = $model->getAllProveedores();
+        $this->view->showViews(array('templates/header.view.php', 'proveedores.view.php', 'templates/footer.view.php'), $data);
+    }
+    public function doEdit(): void{}
 }
