@@ -217,6 +217,14 @@ class FrontController
                 'get'
             );
             Route::add(
+                '/proveedores',
+                function () {
+                    $controlador = new \Com\Daw2\Controllers\ProveedoresController();
+                    $controlador->getByFilters();
+                },
+                'get'
+            );
+            Route::add(
                 '/todos-trabajadores',
                 function () {
                     $controlador = new \Com\Daw2\Controllers\TrabajadorController();
