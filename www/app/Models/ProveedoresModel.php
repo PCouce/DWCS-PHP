@@ -9,6 +9,7 @@ use Com\Daw2\Core\BaseDbModel;
 class ProveedoresModel extends BaseDbModel
 {
     private const FROM = "FROM proveedor pr LEFT JOIN aux_countries ac ON ac.id = pr.id_country LEFT JOIN producto p ON pr.cif = p.proveedor";
+    private const FROM_COUNT = "FROM proveedor pr";
     private const GROUP_BY = " GROUP BY pr.cif";
     private const SELECT = "SELECT pr.*, ac.country_name, COUNT(p.id_producto) as num_productos ";
     private const SELECT_COUNT = "SELECT COUNT(*) ";
@@ -30,6 +31,9 @@ class ProveedoresModel extends BaseDbModel
             $sql .= " WHERE " . implode(" AND ", $whereData['condiciones']);
         }
         $sql .= self::GROUP_BY;
+        if ($whereData['condicionesHaving'] !== []) {
+            $sql .= " HAVING " . implode(" AND ", $whereData['condicionesHaving']);
+        }
         $intOrder = $this->getOrderInt($filtros);
         $sql .= ' ORDER BY ' . self::ORDER_BY[abs($intOrder) - 1] . ($intOrder < 0 ? ' DESC' : ' ASC');
         if ($limit) {
@@ -43,7 +47,7 @@ class ProveedoresModel extends BaseDbModel
 
     private function countBy(array $filters = []): int
     {
-        $sql = self::SELECT_COUNT . self::FROM;
+        $sql = self::SELECT_COUNT . self::FROM_COUNT;
         $whereData = $this->getWhere($filters);
         if ($whereData['condiciones'] !== []) {
             $sql .= " WHERE " . implode(" AND ", $whereData['condiciones']);
@@ -57,6 +61,7 @@ class ProveedoresModel extends BaseDbModel
     {
         $condiciones = [];
         $params = [];
+        $condicionesHaving = [];
         if (!empty($filtros['cif'])) {
             $condiciones[] = "pr.cif = :cif";
             $params["cif"] = $filtros['cif'];
@@ -77,9 +82,18 @@ class ProveedoresModel extends BaseDbModel
             $condiciones[] = "pr.id_country = :pais";
             $params["pais"] = $filtros['pais'];
         }
+        if (!empty($filtros['num_productos_min']) && filter_var($filtros['num_productos_min'], FILTER_VALIDATE_INT) !== false) {
+            $condicionesHaving[] = "pr.num_productos >= :num_productos_min";
+            $params["num_productos_min"] = $filtros['num_productos_min'];
+        }
+        if (!empty($filtros['num_productos_max']) && filter_var($filtros['num_productos_max'], FILTER_VALIDATE_INT) !== false) {
+            $condicionesHaving[] = "pr.num_productos <= :num_productos_max";
+            $params["num_productos_max"] = $filtros['num_productos_max'];
+        }
         return [
             "condiciones" => $condiciones,
-            "params" => $params
+            "params" => $params,
+            "condicionesHaving" => $condicionesHaving
         ];
     }
 
