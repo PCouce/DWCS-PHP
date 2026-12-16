@@ -14,7 +14,7 @@ class ProveedoresModel extends BaseDbModel
     private const SELECT = "SELECT pr.*, ac.country_name, COUNT(p.id_producto) as num_productos ";
     private const SELECT_COUNT = "SELECT COUNT(*) ";
 
-    private const ORDER_BY = ['pr.cif', 'pr.codigo', 'pr.nombre', 'pr.email', 'pr.telefono', 'ac.country_name'];
+    private const ORDER_BY = ['pr.cif', 'pr.codigo', 'pr.nombre', 'pr.telefono', 'ac.country_name', 'num_productos'];
     private const DEFAULT_ORDER = 1;
     private const int PAGE_SIZE = 20;
 
@@ -31,9 +31,6 @@ class ProveedoresModel extends BaseDbModel
             $sql .= " WHERE " . implode(" AND ", $whereData['condiciones']);
         }
         $sql .= self::GROUP_BY;
-        if ($whereData['condicionesHaving'] !== []) {
-            $sql .= " HAVING " . implode(" AND ", $whereData['condicionesHaving']);
-        }
         $intOrder = $this->getOrderInt($filtros);
         $sql .= ' ORDER BY ' . self::ORDER_BY[abs($intOrder) - 1] . ($intOrder < 0 ? ' DESC' : ' ASC');
         if ($limit) {
@@ -83,17 +80,16 @@ class ProveedoresModel extends BaseDbModel
             $params["pais"] = $filtros['pais'];
         }
         if (!empty($filtros['num_productos_min']) && filter_var($filtros['num_productos_min'], FILTER_VALIDATE_INT) !== false) {
-            $condicionesHaving[] = "pr.num_productos >= :num_productos_min";
+            $condiciones[] = ":num_productos_min <= (SELECT COUNT(*) FROM producto p2 WHERE p2.proveedor = pr.cif)";
             $params["num_productos_min"] = $filtros['num_productos_min'];
         }
         if (!empty($filtros['num_productos_max']) && filter_var($filtros['num_productos_max'], FILTER_VALIDATE_INT) !== false) {
-            $condicionesHaving[] = "pr.num_productos <= :num_productos_max";
+            $condiciones[] = ":num_productos_max >= (SELECT COUNT(*) FROM producto p2 WHERE p2.proveedor = pr.cif)";
             $params["num_productos_max"] = $filtros['num_productos_max'];
         }
         return [
             "condiciones" => $condiciones,
-            "params" => $params,
-            "condicionesHaving" => $condicionesHaving
+            "params" => $params
         ];
     }
 
