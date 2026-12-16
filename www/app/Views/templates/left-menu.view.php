@@ -18,7 +18,8 @@
                         $_ENV['host.folder'] . 'demo-proveedores',
                         $_ENV['host.folder'] . 'trabajadores',
                         $_ENV['host.folder'] . 'trabajadores/new',
-                        $_ENV['host.folder'] . 'usuarios-sistema'
+                        $_ENV['host.folder'] . 'usuarios-sistema',
+                        $_ENV['host.folder'] . 'proveedores',
                 ]
             )
         )
@@ -61,6 +62,13 @@
                     </a>
                 </li>
                 <?php endif;?>
+                <li class="nav-item">
+                    <a href="<?php echo $_ENV['host.folder'] ?>proveedores"
+                       class="nav-link <?php echo strtok($_SERVER['REQUEST_URI'] ?? '/', '?') === $_ENV['host.folder'] . 'proveedores' ? 'active' : ''; ?>">
+                        <i class="fas fa-laptop-code nav-icon"></i>
+                        <p>Proveedores</p>
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a href="<?php echo $_ENV['host.folder'] ?>demo-proveedores"
                        class="nav-link <?php echo strtok($_SERVER['REQUEST_URI'] ?? '/', '?') === $_ENV['host.folder'] . 'demo-proveedores' ? 'active' : ''; ?>">

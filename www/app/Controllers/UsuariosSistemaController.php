@@ -7,6 +7,7 @@ use Com\Daw2\Core\BaseController;
 use Com\Daw2\Libraries\Mensaje;
 use Com\Daw2\Models\AuxRolModel;
 use Com\Daw2\Models\UsuariosSistemaModel;
+use \InvalidArgumentException;
 
 class UsuariosSistemaController extends BaseController
 {
@@ -82,7 +83,6 @@ class UsuariosSistemaController extends BaseController
         $permisos = [
             'trabajadores' => '',
             'usuarios-sistema' => '',
-            'proveedores' => '',
             'operadores' => '',
             'iterativas' => ''
         ];
@@ -90,13 +90,11 @@ class UsuariosSistemaController extends BaseController
             self::ROL_ADMIN => array_merge($permisos, [
                 'trabajadores' => 'rwd',
                 'usuarios-sistema' => 'rwd',
-                'proveedores' => 'rwd',
                 'operadores' => 'r',
                 'iterativas' => 'r'
             ]),
             self::ROL_ENCARGADO => array_merge($permisos, [
                 'trabajadores' => 'r',
-                'proveedores' => 'r',
                 'operadores' => 'r',
                 'iterativas' => 'r',
             ]),
@@ -107,6 +105,7 @@ class UsuariosSistemaController extends BaseController
             default => $permisos
         };
     }
+
 
     public function new(array $input = [], array $errors = []): void
     {
@@ -129,17 +128,17 @@ class UsuariosSistemaController extends BaseController
         if ($errors === []) {
             $model = new UsuariosSistemaModel();
             if ($model->insert($_POST)) {
-                header('Location: /usuarios-sistema');
-                $mensaje = new Mensaje('Usuario guardado correctamente', Mensaje::SUCCESS, 'Completado');
+                $mensaje = new Mensaje('Usuario creado correctamente', Mensaje::SUCCESS);
                 $this->addFlashMessage($mensaje);
             } else {
                 $mensaje = new Mensaje('Error indeterminado al guardar', Mensaje::ERROR, 'No se pudo guardar');
                 $this->addFlashMessage($mensaje);
-                echo 'error';
             }
+            header('Location: /usuarios-sistema');
         } else {
             $this->new(filter_var_array($_POST, FILTER_SANITIZE_FULL_SPECIAL_CHARS), $errors);
         }
+
     }
 
     public function edit(int $idUsuario, array $input = [], array $errors = []): void
@@ -147,7 +146,6 @@ class UsuariosSistemaController extends BaseController
         $model = new UsuariosSistemaModel();
         $usuario = $model->find($idUsuario);
         if ($usuario === false) {
-            //TODO: Poner error en vista
             header('Location: /usuarios-sistema');
         } else {
             $row = ($input === []) ? $usuario : $input;
@@ -172,13 +170,21 @@ class UsuariosSistemaController extends BaseController
             $model = new UsuariosSistemaModel();
             $ok = (empty($POST['password'])) ? $model->edit($idUsuario, $_POST) : $model->edit($idUsuario, $_POST) && $model->changePass($idUsuario, $_POST['password']);
             if ($ok) {
-                $mensaje = new Mensaje('Usuario editado correctamente', Mensaje::SUCCESS, 'Completado');
-                $this->addFlashMessage($mensaje);
+                if (!empty($_FILES['imagen']) && $_FILES['imagen']['error'] !== UPLOAD_ERR_NO_FILE) {
+                    try {
+                        $this->uploadProfileImg($idUsuario, $_FILES['imagen']);
+                    }
+                    catch(InvalidArgumentException $exception) {
+                        $mensaje = new Mensaje($exception->getMessage(), Mensaje::WARNING);
+                        $this->addFlashMessage($mensaje);
+                    }
+                }
+                $mensajeOk = new Mensaje('Usuario editado correctamente', Mensaje::SUCCESS);
+                $this->addFlashMessage($mensajeOk);
                 header('Location: /usuarios-sistema');
             } else {
-                $mensaje = new Mensaje("El usuario $idUsuario no ha podido ser modificado", Mensaje::ERROR, 'No modificado');
+                $mensaje = new Mensaje('Error indeterminado al guardar', Mensaje::ERROR);
                 $this->addFlashMessage($mensaje);
-                echo 'error';
             }
         } else {
             $this->edit($idUsuario, filter_var_array($_POST, FILTER_SANITIZE_FULL_SPECIAL_CHARS), $errors);
@@ -189,10 +195,12 @@ class UsuariosSistemaController extends BaseController
     {
         $model = new UsuariosSistemaModel();
         if ($model->baja($idUsuario)) {
-            header('Location: /usuarios-sistema');
+            $mensaje = new Mensaje('Usuario eliminado correctamente', Mensaje::SUCCESS);
         } else {
-            //TODO mostrar error
+            $mensaje = new Mensaje('El usuario no ha sido borrado', Mensaje::ERROR);
         }
+        $this->addFlashMessage($mensaje);
+        header('Location: /usuarios-sistema');
     }
 
     public function checkUsuarioForm(array $data, int $idUsuario = -1): array
@@ -249,6 +257,40 @@ class UsuariosSistemaController extends BaseController
         }
 
         return $errors;
+    }
+
+    private function uploadProfileImg(int $id, array $img): bool {
+        if ($img['error'] !== UPLOAD_ERR_OK) {
+            throw new InvalidArgumentException('Error uploading file');
+        }
+
+        $maxSize = 5 * 1024 * 1024;
+        if ($img['size'] > $maxSize) {
+            throw new InvalidArgumentException('El archivo supera los 5 MB permitidos.');
+        }
+
+        // Comprobar el tipo MIME real del archivo en el servidor
+        $finfo = new \finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($img['tmp_name']);
+
+        $permitidos = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+        ];
+
+        if (!array_key_exists($mime, $permitidos)) {
+            throw new InvalidArgumentException('Solo se permiten imágenes en formato JPG o PNG.');
+        }
+
+        $carpetaDestino = $_SERVER['DOCUMENT_ROOT'] . '/assets/img/profile/';
+
+        if (!is_dir($carpetaDestino)) {
+            mkdir($carpetaDestino, 0755, true);
+        }
+
+        $fileName = $carpetaDestino . $id . '.' . $permitidos[$mime];
+
+        return move_uploaded_file($img['tmp_name'], $fileName);
     }
 
 }
