@@ -209,22 +209,6 @@ class FrontController
                 );
             }
             Route::add(
-                '/demo-proveedores',
-                function () {
-                    $controlador = new \Com\Daw2\Controllers\InicioController();
-                    $controlador->demo();
-                },
-                'get'
-            );
-            Route::add(
-                '/proveedores',
-                function () {
-                    $controlador = new \Com\Daw2\Controllers\ProveedoresController();
-                    $controlador->getByFilters();
-                },
-                'get'
-            );
-            Route::add(
                 '/todos-trabajadores',
                 function () {
                     $controlador = new \Com\Daw2\Controllers\TrabajadorController();
@@ -354,8 +338,8 @@ class FrontController
                 Route::add(
                     '/proveedores',
                     function () {
-                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
-                        $controlador->index();
+                        $controlador = new \Com\Daw2\Controllers\ProveedoresController();
+                        $controlador->getByFilters();
                     },
                     'get'
                 );
@@ -364,32 +348,32 @@ class FrontController
                 Route::add(
                     '/proveedores/new',
                     function () {
-                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
-                        $controlador->new();
+                        $controlador = new \Com\Daw2\Controllers\ProveedoresController();
+                        $controlador->newProveedor();
                     },
                     'get'
                 );
                 Route::add(
                     '/proveedores/new',
                     function () {
-                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
-                        $controlador->doNew();
+                        $controlador = new \Com\Daw2\Controllers\ProveedoresController();
+                        $controlador->doNewProveedor();
                     },
                     'post'
                 );
                 Route::add(
                     '/proveedores/edit/(^[A-Z][0-9]{7}[A-Z]$)',
-                    function ($id) {
-                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
-                        $controlador->edit((int)$id);
+                    function ($cif) {
+                        $controlador = new \Com\Daw2\Controllers\ProveedoresController();
+                        $controlador->editProveedor($cif);
                     },
                     'get'
                 );
                 Route::add(
                     '/proveedores/edit/(^[A-Z][0-9]{7}[A-Z]$)',
-                    function ($id) {
-                        $controlador = new \Com\Daw2\Controllers\ProveedorController();
-                        $controlador->doEdit((int)$id);
+                    function ($cif) {
+                        $controlador = new \Com\Daw2\Controllers\ProveedoresController();
+                        $controlador->doEditProveedor($cif);
                     },
                     'post'
                 );

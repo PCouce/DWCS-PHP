@@ -83,6 +83,7 @@ class UsuariosSistemaController extends BaseController
         $permisos = [
             'trabajadores' => '',
             'usuarios-sistema' => '',
+            'proveedores' => '',
             'operadores' => '',
             'iterativas' => ''
         ];
@@ -90,11 +91,13 @@ class UsuariosSistemaController extends BaseController
             self::ROL_ADMIN => array_merge($permisos, [
                 'trabajadores' => 'rwd',
                 'usuarios-sistema' => 'rwd',
+                'proveedores' => 'rwd',
                 'operadores' => 'r',
                 'iterativas' => 'r'
             ]),
             self::ROL_ENCARGADO => array_merge($permisos, [
                 'trabajadores' => 'r',
+                'proveedores' => 'r',
                 'operadores' => 'r',
                 'iterativas' => 'r',
             ]),

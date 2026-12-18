@@ -148,7 +148,7 @@
                                 <td><?php echo $proveedor['cif'] ?></td>
                                 <td><?php echo $proveedor['codigo'] ?></td>
                                 <td><?php echo $proveedor['nombre'] ?></td>
-                                <td><?php echo $proveedor['telefono'] ?></td>
+                                <td><?php echo $proveedor['telefono'] ?? "-"?></td>
                                 <td><?php echo $proveedor['country_name'] ?></td>
                                 <td><?php echo $proveedor['num_productos'] ?></td>
                                 <td>

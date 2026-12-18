@@ -45,7 +45,7 @@ class ProveedoresController extends BaseController
         $data['errores'] = $errors;
         $data['titulo'] = 'Nuevo proveedor';
         $data['countries'] = (new AuxCountryModel())->getAll();
-        $this->view->showViews(array('templates/header.view.php', 'proveedor.edit.view.php', 'templates/footer.view.php'), $data);
+        $this->view->showViews(array('templates/header.view.php', 'proveedores.edit.php', 'templates/footer.view.php'), $data);
     }
 
     public function editProveedor(string $cif, array $input = [], array $errors = []): void
@@ -64,7 +64,7 @@ class ProveedoresController extends BaseController
         }
         $data['input'] = filter_var_array($input, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $data['errores'] = $errors;
-        $this->view->showViews(array('templates/header.view.php', 'proveedor.edit.view.php', 'templates/footer.view.php'), $data);
+        $this->view->showViews(array('templates/header.view.php', 'proveedores.edit.php', 'templates/footer.view.php'), $data);
     }
 
     public function delete(string $cif): void
